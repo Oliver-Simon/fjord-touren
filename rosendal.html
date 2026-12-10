@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rosendal &amp; Bondhusvatnet · Fr 11.12.</title>
+<meta property="og:title" content="Rosendal &amp; Bondhusvatnet · Fri 11 Dec">
+<meta property="og:description" content="Day trip from Bergen by boat – Tagesausflug ab Bergen mit dem Boot">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style>
+:root{--bg:#f4f6f7;--card:#fff;--ink:#14232b;--mut:#5b6b73;--line:#dde4e7;--acc:#0f5c73;--boat:#1668b0;--bus:#b45309;--walk:#15803d;--warn:#fff4d6;--warnink:#6b4a00}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1518;--card:#172126;--ink:#e8eef0;--mut:#9bacb3;--line:#27353b;--acc:#5cc3de;--boat:#6bb6f0;--bus:#f0a24a;--walk:#5fd38a;--warn:#3a2f10;--warnink:#f6dc94}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:23px;margin:6px 0 2px}h2{font-size:17px;margin:22px 0 8px}
+.sub{color:var(--mut);margin:0 0 12px}
+.top{display:flex;justify-content:flex-end}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.tabs button{text-align:left;line-height:1.3}.tabs button small{display:block;color:var(--mut)}
+.tabs button[aria-pressed=true]{border:2px solid var(--acc);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.sun{display:flex;flex-wrap:wrap;gap:6px 16px}
+.warn{background:var(--warn);color:var(--warnink);border:0}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:52px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:10px 12px;margin:8px 0}
+li time{font-weight:700;font-variant-numeric:tabular-nums}
+li b{display:block}li span{color:var(--mut);font-size:14.5px}
+li a{display:inline-block;margin-top:4px;font-size:14.5px}
+a{color:var(--acc)}
+.boat{--c:var(--boat)}.bus{--c:var(--bus)}.walk{--c:var(--walk)}.pause{--c:var(--line)}
+#map{height:320px;border-radius:14px;border:1px solid var(--line);z-index:0}
+[data-l=en]{display:none}html[lang=en] [data-l=en]{display:revert}html[lang=en] [data-l=de]{display:none}
+.plan{display:none}.plan.on{display:block}
+</style></head><body><main>
+<div class="top"><button id="lang">English</button></div>
+<h1><span data-l="de">Tagesausflug nach Rosendal</span><span data-l="en">Day trip to Rosendal</span></h1>
+<p class="sub"><span data-l="de">Freitag, 11. Dezember 2026 · ab Bergen, Strandkaiterminalen</span><span data-l="en">Friday 11 December 2026 · from Bergen, Strandkaiterminalen</span></p>
+<div class="card sun">
+<span data-l="de">🌅 Hell ab ca. 08:45</span><span data-l="en">🌅 Light from about 08:45</span>
+<span data-l="de">☀️ Sonne 09:27–15:30</span><span data-l="en">☀️ Sun 09:27–15:30</span>
+<span data-l="de">🌑 Dunkel ab ca. 16:20</span><span data-l="en">🌑 Dark from about 16:20</span>
+<span data-l="de">🌡️ −1 bis +3 °C, trocken, wenig Wind (Vorhersage vom 10.12.)</span><span data-l="en">🌡️ −1 to +3 °C, dry, little wind (forecast of 10 Dec)</span>
+</div>
+<div class="tabs">
+<button data-p="a" aria-pressed="true"><span data-l="de">Plan A: alles<small>Schloss + Bondhus-See<br>zurück 20:31</small></span><span data-l="en">Plan A: everything<small>Manor + Bondhus lake<br>back 20:31</small></span></button>
+<button data-p="b" aria-pressed="false"><span data-l="de">Plan B: gemütlich<small>Schloss + Wasserfall<br>direktes Boot, zurück 16:20</small></span><span data-l="en">Plan B: relaxed<small>Manor + waterfall<br>direct boat, back 16:20</small></span></button>
+</div>
+
+<section class="plan on" id="a">
+<ol>
+<li class="boat"><time>08:50</time><div><b>⛴️ <span data-l="de">Boot 2075: Strandkaiterminalen → Rosendal</span><span data-l="en">Boat 2075: Strandkaiterminalen → Rosendal</span></b><span data-l="de">Um 08:35 da sein. Ankunft 10:45.</span><span data-l="en">Be there at 08:35. Arrives 10:45.</span></div></li>
+<li class="walk"><time>10:45</time><div><b>🏰 <span data-l="de">Zum Schloss (Baroniet Rosendal)</span><span data-l="en">Walk to the manor (Baroniet Rosendal)</span></b><span data-l="de">Ca. 25 Min. pro Richtung. Der Garten ist ganzjährig offen, innen gibt es im Winter keine normalen Führungen. <strong>Spätestens 11:20 zurückgehen.</strong></span><span data-l="en">About 25 min each way. The gardens are open all year; there are no regular tours inside in winter. <strong>Start walking back by 11:20.</strong></span></div></li>
+<li class="bus"><time>11:55</time><div><b>🚌 <span data-l="de">Bus 760: Rosendal kai → Sunndal</span><span data-l="en">Bus 760: Rosendal kai → Sunndal</span></b><span data-l="de">Ankunft 12:25.</span><span data-l="en">Arrives 12:25.</span></div></li>
+<li class="walk"><time>12:25</time><div><b>🥾 <span data-l="de">Wanderung zum Bondhusvatnet und zurück</span><span data-l="en">Hike to Bondhusvatnet lake and back</span></b><span data-l="de">Ca. 3,5 km pro Richtung, 190 Höhenmeter, am See gegen 13:30. <strong>Spätestens 14:15 umdrehen</strong>, auch wenn du noch nicht oben bist.</span><span data-l="en">About 3.5 km each way, 190 m of climbing, at the lake around 13:30. <strong>Turn around by 14:15 at the latest</strong>, even if you are not there yet.</span><br><a href="https://www.alltrails.com/nl-nl/wandelpad/norway/vestland/sunndal-bondhusvatnet">AllTrails</a></div></li>
+<li class="bus"><time>15:39</time><div><b>🚌 <span data-l="de">Bus 760: Sunndal → Rosendal kai</span><span data-l="en">Bus 760: Sunndal → Rosendal kai</span></b><span data-l="de">Ankunft 16:15. Verpasst? 15:51 fährt noch einer, und 17:49 reicht auch noch fürs Boot.</span><span data-l="en">Arrives 16:15. Missed it? There is another at 15:51, and the 17:49 still makes the boat.</span></div></li>
+<li class="pause"><time>16:15</time><div><b>☕ <span data-l="de">Warten in Rosendal</span><span data-l="en">Wait in Rosendal</span></b><span data-l="de">Gut 2 Stunden, es wird dunkel und kalt. Such dir etwas Warmes.</span><span data-l="en">A bit over 2 hours; it gets dark and cold. Find somewhere warm.</span></div></li>
+<li class="boat"><time>18:40</time><div><b>⛴️ <span data-l="de">Boot 2075: Rosendal → Os</span><span data-l="en">Boat 2075: Rosendal → Os</span></b><span data-l="de">Ankunft 19:30. Abends fährt es nur bis Os.</span><span data-l="en">Arrives 19:30. In the evening it only goes to Os.</span></div></li>
+<li class="bus"><time>19:33</time><div><b>🚌 <span data-l="de">Bus 600: Os → Bergen busstasjon</span><span data-l="en">Bus 600: Os → Bergen bus station</span></b><span data-l="de">Ankunft 20:13, zu Fuß zum Strandkaien ca. 20:31.</span><span data-l="en">Arrives 20:13; on foot at Strandkaien about 20:31.</span></div></li>
+</ol>
+<div class="card"><span data-l="de"><strong>Lieber früher daheim, ohne Boot zurück?</strong> 15:51 ab Sunndal mit dem Bus (760, in Årsnes in die 740, in Os in die 600), in Bergen 19:31.</span><span data-l="en"><strong>Rather be home earlier, without the boat?</strong> Take the 15:51 bus from Sunndal (760, change to 740 at Årsnes and to 600 at Os), Bergen 19:31.</span></div>
+</section>
+
+<section class="plan" id="b">
+<ol>
+<li class="boat"><time>08:50</time><div><b>⛴️ <span data-l="de">Boot 2075: Strandkaiterminalen → Rosendal</span><span data-l="en">Boat 2075: Strandkaiterminalen → Rosendal</span></b><span data-l="de">Um 08:35 da sein. Ankunft 10:45.</span><span data-l="en">Be there at 08:35. Arrives 10:45.</span></div></li>
+<li class="walk"><time>10:45</time><div><b>🏰 <span data-l="de">Schloss und Garten</span><span data-l="en">Manor and gardens</span></b><span data-l="de">2 km vom Anleger, ca. 25–30 Min. Der Garten ist ganzjährig offen.</span><span data-l="en">2 km from the quay, about 25–30 min. The gardens are open all year.</span></div></li>
+<li class="walk"><time>12:00</time><div><b>💧 <span data-l="de">Wasserfall Hattebergfossen</span><span data-l="en">Hattebergfossen waterfall</span></b><span data-l="de">1,5 km hinter dem Schloss, ca. 25 Min.</span><span data-l="en">1.5 km behind the manor, about 25 min.</span></div></li>
+<li class="walk"><time>13:00</time><div><b>🚶 <span data-l="de">Zurück zum Anleger</span><span data-l="en">Back to the quay</span></b><span data-l="de">2,4 km, ca. 35 Min. Danach Zeit zum Aufwärmen.</span><span data-l="en">2.4 km, about 35 min. Then time to warm up.</span></div></li>
+<li class="boat"><time>14:25</time><div><b>⛴️ <span data-l="de">Boot 2075: Rosendal → Bergen</span><span data-l="en">Boat 2075: Rosendal → Bergen</span></b><span data-l="de">Ankunft Strandkaiterminalen 16:20. Das ist das einzige direkte Boot zurück, nicht verpassen.</span><span data-l="en">Arrives Strandkaiterminalen 16:20. It is the only direct boat back, don't miss it.</span></div></li>
+</ol>
+</section>
+
+<h2><span data-l="de">Karte</span><span data-l="en">Map</span></h2>
+<div id="map"></div>
+<p><button data-z="town">🏰 Rosendal</button> <button data-z="hike" id="zh">🥾 Bondhus</button> <button id="loc"><span data-l="de">📍 Wo bin ich?</span><span data-l="en">📍 Where am I?</span></button></p>
+
+<h2><span data-l="de">Bitte beachten</span><span data-l="en">Please note</span></h2>
+<div class="card warn"><span data-l="de">Um 0 °C kann der Weg <strong>vereist</strong> sein: feste Schuhe, am besten Spikes. Stirnlampe oder volles Handy, warme Sachen, Essen und Trinken mitnehmen. Bei Schnee oder Absperrungen am See umkehren.</span><span data-l="en">Around 0 °C the path may be <strong>icy</strong>: sturdy shoes, ideally ice spikes. Bring a headlamp or a charged phone, warm clothes, food and drink. Turn back if there is deep snow or the path is closed.</span></div>
+<div class="card"><span data-l="de">Tickets: App <strong>Skyss Billett</strong>. Zeiten morgen früh nochmal prüfen:</span><span data-l="en">Tickets: <strong>Skyss Billett</strong> app. Check the times again in the morning:</span> <a href="https://entur.no">entur.no</a> · <a href="https://www.skyss.no">skyss.no</a></div>
+</main>
+<script src="vendor/leaflet.js"></script>
+<script>
+const R={"q_c":[[59.98693,6.00652],[59.98704,6.00671],[59.98706,6.00674],[59.98701,6.00696],[59.98702,6.00697],[59.98698,6.00712],[59.98698,6.0072],[59.98698,6.00726],[59.98696,6.00751],[59.98688,6.00802],[59.9868,6.00832],[59.9867,6.0086],[59.98666,6.00872],[59.98662,6.00886],[59.98657,6.00893],[59.98653,6.00912],[59.98647,6.00931],[59.98625,6.01016],[59.98616,6.01047],[59.9861,6.01072],[59.986,6.0111],[59.98589,6.01138],[59.98583,6.01155],[59.98578,6.01161],[59.98574,6.01171],[59.98562,6.01194],[59.98553,6.01206],[59.98548,6.01209],[59.98543,6.01203],[59.98535,6.0121],[59.98531,6.01213],[59.98529,6.01223],[59.98527,6.01226],[59.98524,6.01228],[59.98497,6.01249],[59.98487,6.01255],[59.9847,6.01265],[59.98462,6.0127],[59.9845,6.01276],[59.98432,6.01282],[59.98387,6.01295],[59.98383,6.01297],[59.98378,6.01301],[59.98362,6.01301],[59.98362,6.01313],[59.98362,6.01324],[59.98356,6.01323],[59.98354,6.01334],[59.9835,6.01366],[59.98347,6.01412],[59.98342,6.01521],[59.98341,6.01562],[59.98342,6.01589],[59.98346,6.01625],[59.98351,6.01648],[59.98358,6.01679],[59.98367,6.01702],[59.98387,6.0177],[59.98401,6.01835],[59.98409,6.01866],[59.98412,6.01875],[59.98415,6.0188],[59.98424,6.01892],[59.98426,6.01892],[59.98431,6.01903],[59.98434,6.01921],[59.98434,6.01936],[59.98428,6.01981],[59.98428,6.02],[59.9843,6.02009],[59.98437,6.02032],[59.98444,6.02043],[59.98446,6.02044],[59.98452,6.02052],[59.98458,6.0206],[59.98465,6.02076],[59.98468,6.02086],[59.9847,6.02095],[59.98472,6.02108],[59.98474,6.02133],[59.98474,6.02157],[59.98477,6.02172],[59.98479,6.02177],[59.98496,6.02202],[59.98514,6.02223],[59.98533,6.02244],[59.98547,6.02257],[59.98552,6.02264],[59.98559,6.02275],[59.98562,6.02284],[59.98567,6.02299],[59.98569,6.02309],[59.98572,6.02346],[59.98574,6.02391],[59.98576,6.02408],[59.98578,6.02426],[59.98583,6.02452],[59.9859,6.02474],[59.98601,6.02501],[59.98603,6.02512],[59.98606,6.0257],[59.98611,6.02574],[59.98617,6.02574],[59.98621,6.02573],[59.98625,6.0257],[59.98638,6.02556],[59.98649,6.02546],[59.98666,6.0253],[59.98669,6.02538],[59.98679,6.02578],[59.98694,6.02663],[59.98699,6.02687],[59.98703,6.02703],[59.98732,6.02704],[59.98834,6.027],[59.98837,6.027],[59.98842,6.027],[59.98853,6.02698],[59.98857,6.02736],[59.98866,6.02771],[59.98875,6.02801],[59.98876,6.02807],[59.98887,6.02846],[59.989,6.02885],[59.98901,6.02905],[59.98901,6.02909],[59.98902,6.02917],[59.98902,6.0292],[59.98903,6.02928],[59.98907,6.02946],[59.98913,6.02962],[59.98916,6.02962],[59.98928,6.02965],[59.98936,6.02963],[59.98941,6.02959],[59.98946,6.02951],[59.98953,6.02936],[59.98971,6.02932]],"c_f":[[59.98971,6.02932],[59.98953,6.02936],[59.98951,6.02927],[59.98948,6.02906],[59.98938,6.02909],[59.98926,6.02923],[59.98919,6.02906],[59.98918,6.02898],[59.98917,6.02867],[59.9891,6.02879],[59.98905,6.02883],[59.989,6.02885],[59.98887,6.02846],[59.98876,6.02807],[59.98875,6.02801],[59.98866,6.02771],[59.98857,6.02736],[59.98853,6.02698],[59.98842,6.027],[59.98837,6.027],[59.98834,6.027],[59.98732,6.02704],[59.98703,6.02703],[59.98699,6.02687],[59.98694,6.02663],[59.98679,6.02578],[59.98669,6.02538],[59.98666,6.0253],[59.98649,6.02546],[59.98638,6.02556],[59.98625,6.0257],[59.98621,6.02573],[59.98617,6.02574],[59.98611,6.02574],[59.98608,6.02626],[59.98607,6.02669],[59.986,6.02745],[59.986,6.02779],[59.98604,6.02822],[59.98606,6.02844],[59.98603,6.0288],[59.98587,6.02962],[59.98584,6.02992],[59.9859,6.03055],[59.98608,6.0313],[59.98635,6.03168],[59.98645,6.03202],[59.98663,6.03253],[59.98676,6.03276],[59.98691,6.03296],[59.987,6.03317],[59.98703,6.03338],[59.98702,6.03361],[59.98694,6.03392],[59.98681,6.0343],[59.98669,6.03469],[59.98647,6.03525],[59.98631,6.03583],[59.98625,6.03647],[59.98623,6.03791],[59.98625,6.03902],[59.98622,6.03977],[59.98618,6.04023],[59.98613,6.0404],[59.98605,6.04053],[59.98604,6.04061],[59.98599,6.04076]],"f_q":[[59.98599,6.04076],[59.98604,6.04061],[59.98605,6.04053],[59.98613,6.0404],[59.98618,6.04023],[59.98622,6.03977],[59.98625,6.03902],[59.98623,6.03791],[59.98625,6.03647],[59.98631,6.03583],[59.98647,6.03525],[59.98669,6.03469],[59.98681,6.0343],[59.98694,6.03392],[59.98702,6.03361],[59.98703,6.03338],[59.987,6.03317],[59.98691,6.03296],[59.98676,6.03276],[59.98663,6.03253],[59.98645,6.03202],[59.98635,6.03168],[59.98608,6.0313],[59.9859,6.03055],[59.98584,6.02992],[59.98587,6.02962],[59.98603,6.0288],[59.98606,6.02844],[59.98604,6.02822],[59.986,6.02779],[59.986,6.02745],[59.98607,6.02669],[59.98608,6.02626],[59.98611,6.02574],[59.98606,6.0257],[59.98603,6.02512],[59.98601,6.02501],[59.9859,6.02474],[59.98583,6.02452],[59.98578,6.02426],[59.98576,6.02408],[59.98574,6.02391],[59.98572,6.02346],[59.98569,6.02309],[59.98567,6.02299],[59.98562,6.02284],[59.98559,6.02275],[59.98552,6.02264],[59.98547,6.02257],[59.98533,6.02244],[59.98514,6.02223],[59.98496,6.02202],[59.98479,6.02177],[59.98477,6.02172],[59.98474,6.02157],[59.98474,6.02133],[59.98472,6.02108],[59.9847,6.02095],[59.98468,6.02086],[59.98465,6.02076],[59.98458,6.0206],[59.98452,6.02052],[59.98446,6.02044],[59.98444,6.02043],[59.98437,6.02032],[59.9843,6.02009],[59.98428,6.02],[59.98428,6.01981],[59.98434,6.01936],[59.98434,6.01921],[59.98431,6.01903],[59.98426,6.01892],[59.98424,6.01892],[59.98415,6.0188],[59.98412,6.01875],[59.98409,6.01866],[59.98401,6.01835],[59.98387,6.0177],[59.98367,6.01702],[59.98358,6.01679],[59.98351,6.01648],[59.98346,6.01625],[59.98342,6.01589],[59.98341,6.01562],[59.98342,6.01521],[59.98347,6.01412],[59.9835,6.01366],[59.98354,6.01334],[59.98356,6.01323],[59.98362,6.01324],[59.98362,6.01313],[59.98362,6.01301],[59.98378,6.01301],[59.98383,6.01297],[59.98387,6.01295],[59.98432,6.01282],[59.9845,6.01276],[59.98462,6.0127],[59.9847,6.01265],[59.98487,6.01255],[59.98497,6.01249],[59.98524,6.01228],[59.98527,6.01226],[59.98529,6.01223],[59.98531,6.01213],[59.98535,6.0121],[59.98543,6.01203],[59.98548,6.01209],[59.98553,6.01206],[59.98562,6.01194],[59.98574,6.01171],[59.98578,6.01161],[59.98583,6.01155],[59.98589,6.01138],[59.986,6.0111],[59.9861,6.01072],[59.98616,6.01047],[59.98625,6.01016],[59.98647,6.00931],[59.98653,6.00912],[59.98657,6.00893],[59.98662,6.00886],[59.98666,6.00872],[59.9867,6.0086],[59.9868,6.00832],[59.98688,6.00802],[59.98696,6.00751],[59.98698,6.00726],[59.98698,6.0072],[59.98698,6.00712],[59.98702,6.00697],[59.98701,6.00696],[59.98706,6.00674],[59.98704,6.00671],[59.98693,6.00652]],"hike":[[60.11776,6.26599],[60.11774,6.2662],[60.11772,6.26637],[60.11766,6.26672],[60.11757,6.26727],[60.11754,6.26752],[60.11752,6.26781],[60.11747,6.26782],[60.11733,6.26779],[60.11716,6.2677],[60.11668,6.26754],[60.11654,6.26753],[60.11599,6.26781],[60.11578,6.26786],[60.11563,6.26787],[60.11538,6.26783],[60.11518,6.26771],[60.11489,6.26765],[60.11474,6.26769],[60.11458,6.26778],[60.11444,6.2678],[60.11433,6.26779],[60.11422,6.26771],[60.11413,6.26758],[60.11397,6.26721],[60.11393,6.26708],[60.11379,6.26678],[60.11361,6.26656],[60.11355,6.26655],[60.11349,6.26656],[60.11338,6.26662],[60.11332,6.26668],[60.1132,6.26663],[60.11306,6.2666],[60.11271,6.26645],[60.11247,6.26632],[60.11232,6.2662],[60.11211,6.26606],[60.11156,6.26639],[60.11137,6.26638],[60.11119,6.26646],[60.11112,6.26655],[60.11091,6.26667],[60.11082,6.2668],[60.11057,6.26692],[60.11029,6.2673],[60.10988,6.26793],[60.10987,6.26804],[60.1099,6.26812],[60.11003,6.26891],[60.11004,6.26907],[60.10975,6.27043],[60.10967,6.27064],[60.10958,6.27071],[60.1094,6.2711],[60.10915,6.2715],[60.10907,6.27169],[60.109,6.27189],[60.10893,6.27205],[60.10886,6.27214],[60.10875,6.27219],[60.10868,6.2722],[60.10861,6.27228],[60.10854,6.27241],[60.10845,6.27263],[60.10836,6.27277],[60.10825,6.27288],[60.10816,6.27296],[60.10807,6.27297],[60.10753,6.27302],[60.10735,6.27301],[60.1072,6.27295],[60.10708,6.27288],[60.10683,6.27283],[60.10676,6.27283],[60.10662,6.27286],[60.1065,6.27294],[60.10637,6.27305],[60.10627,6.27321],[60.10615,6.27333],[60.10602,6.27344],[60.10594,6.27348],[60.10586,6.27349],[60.10577,6.27352],[60.10522,6.27384],[60.10507,6.27391],[60.10494,6.27408],[60.10486,6.2741],[60.10473,6.2741],[60.10459,6.27416],[60.10441,6.27419],[60.1041,6.27419],[60.10401,6.27421],[60.10385,6.27435],[60.10363,6.27451],[60.10356,6.27459],[60.10348,6.27473],[60.10339,6.27483],[60.10328,6.27489],[60.1032,6.275],[60.10311,6.27518],[60.10286,6.27574],[60.10263,6.27631],[60.10256,6.27646],[60.10247,6.27658],[60.10233,6.27672],[60.10219,6.2769],[60.10209,6.27706],[60.102,6.27726],[60.10187,6.27778],[60.10181,6.27807],[60.10176,6.27826],[60.10163,6.27846],[60.10159,6.27862],[60.10158,6.27881],[60.10155,6.27897],[60.10151,6.27924],[60.10146,6.27951],[60.10143,6.27972],[60.10143,6.28022],[60.10144,6.28055],[60.1014,6.28065],[60.10133,6.28075],[60.10119,6.28089],[60.10108,6.28097],[60.10091,6.28101],[60.10077,6.28099],[60.1006,6.28112],[60.10046,6.28128],[60.10033,6.28146],[60.10018,6.28161],[60.10007,6.28175],[60.09976,6.28196],[60.09969,6.28203],[60.09963,6.28214],[60.09956,6.28224],[60.09948,6.28227],[60.09937,6.28225],[60.09931,6.28231],[60.09923,6.28243],[60.09918,6.28253],[60.0991,6.28256],[60.09902,6.2826],[60.09891,6.28282],[60.0988,6.28294],[60.09866,6.28305],[60.09843,6.28316],[60.09838,6.28327],[60.0983,6.28346],[60.09824,6.28365],[60.09817,6.28372],[60.09806,6.28381],[60.09783,6.2841],[60.09776,6.28423],[60.09773,6.28451],[60.09764,6.2847],[60.09736,6.28486],[60.09728,6.28502],[60.0972,6.2851],[60.09714,6.2852],[60.09704,6.2853],[60.09695,6.28537],[60.09689,6.28537],[60.09673,6.2852],[60.09663,6.28518],[60.09654,6.28513],[60.09645,6.28502],[60.09631,6.28479],[60.09619,6.28471],[60.09615,6.2846],[60.09611,6.28455],[60.09602,6.28457],[60.09593,6.28462],[60.09591,6.28472],[60.09588,6.28475],[60.09576,6.28466],[60.09553,6.28455],[60.09541,6.28451],[60.09531,6.28443],[60.09521,6.28433],[60.09497,6.28417],[60.09491,6.28407],[60.09487,6.28396],[60.09469,6.2838],[60.09452,6.28377],[60.09433,6.28371],[60.09428,6.28372],[60.09422,6.28378],[60.09407,6.28374],[60.09401,6.28379],[60.09395,6.28388],[60.09389,6.28396],[60.09368,6.28396],[60.0936,6.28398],[60.09337,6.28424],[60.09319,6.28407],[60.0931,6.28404],[60.09298,6.28405],[60.09288,6.28414],[60.0928,6.28411],[60.09275,6.28405],[60.09273,6.28398]]};
+const $=s=>document.querySelector(s);
+function setLang(l){document.documentElement.lang=l;$("#lang").textContent=l==="de"?"English":"Deutsch"}
+setLang((navigator.language||"").startsWith("de")?"de":"en");
+$("#lang").onclick=()=>setLang(document.documentElement.lang==="de"?"en":"de");
+const map=L.map("map",{scrollWheelZoom:false});
+L.tileLayer("https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png",{maxZoom:18,attribution:"© Kartverket"}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+const dot=(p,t)=>L.marker(p,{icon:L.divIcon({className:"",html:'<div style="font-size:22px;line-height:22px">'+t+'</div>',iconSize:[22,22]})});
+const quay=[59.9869,6.0066],castle=[59.9897,6.0292],fall=[59.9862,6.0414],stop=[60.11776,6.26599],lake=[60.0928,6.2839];
+function draw(p){
+  layer.clearLayers();
+  const line=pts=>L.polyline(pts,{color:"#15803d",weight:5}).addTo(layer);
+  line(R.q_c);
+  let pts=[...R.q_c];
+  dot(quay,"⛴️").addTo(layer);dot(castle,"🏰").addTo(layer);
+  if(p==="b"){line(R.c_f);line(R.f_q);dot(fall,"💧").addTo(layer);pts=pts.concat(R.c_f,R.f_q)}
+  else{line(R.hike);dot(stop,"🚌").addTo(layer);dot(lake,"🏞️").addTo(layer);pts=pts.concat(R.hike)}
+  map.fitBounds(L.latLngBounds(pts),{padding:[24,24]});
+}
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll(".plan").forEach(s=>s.classList.toggle("on",s.id===b.dataset.p));
+  $("#zh").hidden=b.dataset.p==="b";
+  draw(b.dataset.p);
+});
+draw("a");
+document.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>map.fitBounds(L.latLngBounds(b.dataset.z==="hike"?R.hike:R.q_c.concat($("#b").classList.contains("on")?R.c_f.concat(R.f_q):[])),{padding:[24,24]}));
+let me;
+$("#loc").onclick=()=>map.locate({setView:true,maxZoom:15});
+map.on("locationfound",e=>{if(me)me.remove();me=L.circleMarker(e.latlng,{radius:8,color:"#fff",weight:3,fillColor:"#1668b0",fillOpacity:1}).addTo(map)});
+map.on("locationerror",()=>alert(document.documentElement.lang==="de"?"Standort nicht verfügbar":"Location not available"));
+</script></body></html>
