@@ -556,5 +556,25 @@
   "page": "https://commons.wikimedia.org/wiki/File:Birkeland_kirke,_Hordaland_-_Riksantikvaren-T260_01_0137.jpg",
   "w": 960,
   "h": 716
+ },
+ "rosendal_bondhus": {
+  "file": "Baroniet_Rosendal,_Kvinnherad_kommune,_Hordaland.jpg",
+  "article": "no:Baroniet Rosendal",
+  "artist": "Bohuslen",
+  "license": "CC BY-SA 3.0 no",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Baroniet_Rosendal,_Kvinnherad_kommune,_Hordaland.jpg",
+  "w": 960,
+  "h": 720
+ },
+ "rosendal_wasserfall": {
+  "file": "Baroniet_Rosendal,_Kvinnherad_kommune,_Hordaland.jpg",
+  "article": "no:Baroniet Rosendal",
+  "artist": "Bohuslen",
+  "license": "CC BY-SA 3.0 no",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Baroniet_Rosendal,_Kvinnherad_kommune,_Hordaland.jpg",
+  "w": 960,
+  "h": 720
  }
 }

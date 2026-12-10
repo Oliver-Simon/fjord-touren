@@ -479,6 +479,9 @@ const hhmm = d => d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}
 
 /* ---------- i18n dictionaries ---------- */
 const I18N_TOURS_EN = {
+  rosendal_bondhus: {"title": "Rosendal & Bondhusvatnet (Fri 11 Dec)", "subtitle": "By boat to the manor, then a hike to the glacier lake", "tariff": "Skyss: express boat 2075 has its own boat fare, buses use a zone ticket (prices in the Entur link)", "tips": ["Times are for Friday 11 December 2026.", "Around 0 °C the path may be icy: sturdy shoes, ideally ice spikes.", "Bring a headlamp or a charged phone, warm clothes, food and drink.", "Rather back earlier, without the boat: 15:51 bus from Sunndal (760, 740, 600), Bergen 19:31."]},
+  rosendal_wasserfall: {"title": "Rosendal: manor & waterfall (Fri 11 Dec)", "subtitle": "Relaxed: direct boat both ways, all in daylight", "tariff": "Skyss express boat 2075 (prices in the Entur link)", "tips": ["Times are for Friday 11 December 2026.", "The 14:25 boat is the only direct one back.", "It may be slippery around 0 °C: sturdy shoes."]},
+
   troldhaugen: {
     title: "Troldhaugen & Fantoft",
     subtitle: "Edvard Grieg's villa on Nordåsvannet and the pine forest Stave Church – cozy tour from your doorstep",
@@ -1074,7 +1077,11 @@ const state = {
   seamarks: store.get("seamarks", false),
   theme: store.get("theme", "auto")
 };
+// a tour planned for one date (own start point): its times and links always mean that date
+let TOUR_DATE = null;
+const fixedDate = () => { const [y,m,d] = TOUR_DATE.split("-").map(Number); return new Date(y, m-1, d); };
 function refDate(day){
+  if(TOUR_DATE) return fixedDate();
   const d = new Date(); d.setHours(0,0,0,0);
   for(let i=0;i<8;i++){
     const g = d.getDay(), k = g===0 ? "so" : g===6 ? "sa" : "wd";
@@ -1087,6 +1094,7 @@ function at(day, hm){ const d = refDate(day); const [h,m] = hm.split(":").map(Nu
 // for links: the next moment with this day type and time that is not in the past
 function nextAt(day, hm){
   const d = at(day, hm), now = new Date();
+  if(TOUR_DATE) return d;
   const key = x => { const g = x.getDay(); return g === 0 ? "so" : g === 6 ? "sa" : "wd"; };
   while(d < now || key(d) !== day) d.setDate(d.getDate() + 1);
   return d;
@@ -1641,6 +1649,7 @@ function freqBox(segs){
       return `<${strong}>${esc(x.text)}</${strong}>` + (x.times && x.times.length && x.times.length <= 250 ? `<details><summary>${tDict.freqDepartures}</summary><div class="times">${x.times.join(" · ")}</div></details>` : ""); };
     rows.push(`<tr><td><span class="lb" style="--mc:${modeColor(s.mode)}">${(MODE[s.mode]||MODE.bus).icon} ${esc(s.line)}</span><div class="times">${tDict.freqFrom} ${esc(s.from.name)}${s.from.quay ? " · "+tDict.platform+" "+esc(s.from.quay) : ""}</div></td><td>${cell("wd")}</td><td>${cell("sa")}</td><td>${cell("so")}</td></tr>`);
   });
+  if(!rows.length) return "";
   return `<div class="box">${tDict.freqHead}<table class="freq"><tr><th>${tDict.freqThLine}</th><th>${tDict.freqThWd}</th><th>${tDict.freqThSa}</th><th>${tDict.freqThSo}</th></tr>${rows.join("")}</table></div>`;
 }
 function stepHTML(s, i, segs){
@@ -1649,6 +1658,7 @@ function stepHTML(s, i, segs){
   const legDur = toMin(s.arr) - toMin(s.dep);
   const date = nextAt(state.day, s.dep); date.setMinutes(date.getMinutes() - 2);
   let pre = "";
+  if(state.lang === "en") s = Object.assign({}, s, {note: s.noteEn || s.note, stayNote: s.stayNoteEn || s.stayNote});
   if(i > 0 && s.wait >= 10 && (s.stayNote || s.minStay)){
     pre = `<div class="stay"><b>${tDict.stayIn(fmtDur(s.wait), esc(s.from.name), s.stayNote ? esc(s.stayNote) : "")}</b></div>`;
   } else if(i > 0 && s.stayNote){
@@ -1716,7 +1726,7 @@ function renderDetail(t){
       <span class="chip strong">⏱ ${fmtDur(m.dur)}</span><span class="chip strong">🕘 ${m.start} – ${m.end}</span>
       <span class="chip">${tDict.rides(m.rides)} · ${m.modes.map(x => (MODE[x]||MODE.bus).icon).join(" ")}</span>
       <span class="chip">${tDict.walkDist(fmtKm(m.walk))}</span>
-      ${m.home ? `<span class="chip ok">${tDict.fromDoorstep}</span>` : ""}${t.ring ? `<span class="chip">${tDict.circular}</span>` : ""}${t.bridge ? `<span class="chip">${tDict.bridge}</span>` : ""}
+      ${m.home && !t.start ? `<span class="chip ok">${tDict.fromDoorstep}</span>` : ""}${t.ring ? `<span class="chip">${tDict.circular}</span>` : ""}${t.bridge ? `<span class="chip">${tDict.bridge}</span>` : ""}
     </div>`;
   // actions
   const ti = turnIndex(segs);
@@ -1744,6 +1754,7 @@ function renderDetail(t){
   acts += `<a class="act" target="_blank" rel="noopener" href="${gmapsDir(HOME, segs[ti >= 0 ? ti : 0].to, "transit")}">${tDict.gmapsBtn}</a>`;
   acts += `<button class="act" data-a="share">${tDict.shareBtn}</button>`;
   html += `<div class="actions">${acts}</div>`;
+  if(t.alt && BY_ID[t.alt.id]) html += `<div class="actions"><button class="act" data-goto="${t.alt.id}">↔ ${esc((state.lang === "en" && t.alt.labelEn) || t.alt.label)}</button></div>`;
   if(IS_ANDROID) html += `<p class="note" style="margin:8px 2px 0;font-size:12px">${tDict.androidNote}</p>`;
   html += `</div>`;
   // direction toggle
@@ -1773,7 +1784,7 @@ function renderDetail(t){
     <p class="note">${tDict.skyssNote}</p></div>`;
   const tTips = tourTips(t);
   if(tTips && tTips.length) html += `<div class="box"><h4>${tDict.tipsHead}</h4><ul class="tips">${tTips.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
-  html += `<p class="foot">${tDict.detailFoot(tDict.dayLong[state.day], esc(DATA.days[state.day].split("-").reverse().join(".")), dateLabel(refDate(state.day)))}</p>`;
+  html += `<p class="foot">${tDict.detailFoot(tDict.dayLong[state.day], esc((t.date || DATA.days[state.day]).split("-").reverse().join(".")), dateLabel(refDate(state.day)))}</p>`;
   $("#detail").innerHTML = html;
   loadWeather(t, segs);
 }
@@ -1821,6 +1832,8 @@ async function loadWeather(t, segs){
 $("#detail").addEventListener("click", e => {
   const t = BY_ID[state.sel]; if(!t) return;
   if(e.target.closest("[data-live]")){ runLive(t); return; }
+  const go = e.target.closest("[data-goto]");
+  if(go){ history.replaceState({tour:go.dataset.goto}, "", "#"+go.dataset.goto); openTour(go.dataset.goto); return; }
   const a = e.target.closest("[data-a]");
   if(a){ if(a.dataset.a === "gpx") downloadGPX(t); if(a.dataset.a === "share") shareTour(t); return; }
   const ab = e.target.closest("[data-abf]");
@@ -2168,10 +2181,16 @@ document.addEventListener("keydown", e => { if(e.key === "Escape" && $("#homeMod
 document.addEventListener("click", e => { if(e.target.closest("#homeEditBtn")) openHomeModal(); });
 
 /* ---------- navigation ---------- */
+function useTourContext(t){
+  TOUR_DATE = (t && t.date) || null;
+  HOME = (t && t.start) || store.get("home", DEFAULT_HOME);
+  updateHomeMarker();
+}
 function openTour(id, mapOnly){
   const t = BY_ID[id]; if(!t) return;
   const fresh = state.sel !== id;
   state.sel = id;
+  useTourContext(t);
   document.body.classList.add("detail-open");
   const tDict = T();
   $("#brandTitle").textContent = tourTitle(t);
@@ -2190,6 +2209,7 @@ function openTour(id, mapOnly){
 function closeTour(){
   stopLive();
   state.sel = null;
+  useTourContext(null);
   document.body.classList.remove("detail-open");
   const tDict = T();
   $("#brandTitle").textContent = tDict.brandTitle;
@@ -2283,7 +2303,11 @@ setLayer(state.layer); setSeamarks(state.seamarks);
 drawOverview(); applyTheme(); applyLang(); updateTopH();
 setTimeout(fitCurrent, 50);
 const startId = location.hash.slice(1);
-if(startId && BY_ID[startId]){ history.replaceState({tour:startId}, "", "#"+startId); openTour(startId); }
+if(startId && BY_ID[startId]){
+  // opened by a link: put the list underneath, so "back" shows it instead of leaving the app
+  if(history.state?.tour !== startId){ history.replaceState(null, "", location.pathname + location.search); history.pushState({tour:startId}, "", "#"+startId); }
+  openTour(startId);
+}
 </script>
 </body>
 </html>
